@@ -33,12 +33,12 @@ const projects = sortProjectsByEndDate(await getCollection('projects'))
 const featuredProjects = projects.slice(0, limit)
 ---
 
-<section id="projects" class:list={[className, 'my-64']}>
+<section id="projects" class:list={[className, 'my-32']}>
   <div class="container">
     <Heading level="h2" class="mb-6">{title}</Heading>
     <div class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3">
       {
-        featuredProjects.map((project, index) => (
+        featuredProjects.map((project) => (
           <ProjectCard
             title={project.data.title}
             description={project.data.description}
@@ -46,7 +46,6 @@ const featuredProjects = projects.slice(0, limit)
             timeline={project.data.timeline}
             image={project.data.image}
             url={'/portfolio/' + project.id}
-            accent={index % 2 === 0 ? 'primary' : 'secondary'}
           />
         ))
       }

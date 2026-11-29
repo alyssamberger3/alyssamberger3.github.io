@@ -1,6 +1,9 @@
 import { defineThemeConfig } from '@utils/defineThemeConfig'
 import previewImage from '@assets/img/social-preview-image.png'
 
+// The site uses a single accent color
+const accent = '#70307e'
+
 export default defineThemeConfig({
   name: 'Alyssa Berger',
   id: 'accessible-astro-starter',
@@ -12,8 +15,8 @@ export default defineThemeConfig({
     image: previewImage, // Can also be a string e.g. '/social-preview-image.png',
   },
   colors: {
-    primary: '#d648ff',
-    secondary: '#00d1b7',
+    primary: accent,
+    secondary: accent,
     neutral: '#b9bec4',
     outline: '#ff4500',
   },

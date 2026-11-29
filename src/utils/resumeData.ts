@@ -34,6 +34,7 @@ export interface LeadershipEntry {
 
 const oclcLogo: LogoAsset = {
   light: '/images/logos/oclc.png',
+  dark: '/images/logos/oclc-dark.png',
   alt: 'OCLC logo',
 }
 

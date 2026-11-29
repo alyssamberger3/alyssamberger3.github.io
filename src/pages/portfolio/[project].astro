@@ -3,6 +3,9 @@ import DefaultLayout from '@layouts/DefaultLayout.astro'
 import PageHeader from '@components/PageHeader.astro'
 import { Link } from 'accessible-astro-components'
 import { Icon } from 'astro-icon/components'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { imageMetadata } from 'astro/assets/utils'
 import { getCollection, render } from 'astro:content'
 import type { CollectionEntry } from 'astro:content'
 
@@ -21,6 +24,10 @@ interface Props {
 
 const { project } = Astro.props
 const { Content } = await render(project)
+
+// Natural dimensions reserve space for the uncropped image and prevent layout shift
+const { image } = project.data
+const { width, height } = await imageMetadata(await readFile(join(process.cwd(), 'public', image)), image)
 ---
 
 <DefaultLayout title={project.data.title} description={project.data.description} url={`/portfolio/${project.id}`}>
@@ -32,10 +39,11 @@ const { Content } = await render(project)
   </div>
   <PageHeader
     title={project.data.title}
-    subtitle={`${project.data.role} · ${project.data.timeline}`}
+    subtitle={`${project.data.role}, ${project.data.timeline}`}
     bgType="bordered"
-    featuredImage={project.data.image}
+    featuredImage={{ src: image, width, height }}
     showBreadcrumbs={false}
+    narrow
   />
   <section class="my-12">
     <div class="narrow space-content container">

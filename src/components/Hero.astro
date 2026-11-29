@@ -1,57 +1,40 @@
 ---
-import { Heading, Link } from 'accessible-astro-components'
-import { Icon } from 'astro-icon/components'
+import { Link } from 'accessible-astro-components'
 import { experience } from '@utils/resumeData'
 
 /**
  * Hero Component
  *
- * @description A component that displays a hero section with a title, description, and a
- * snapshot of the current resume entry linking through to the full resume
+ * @description A component that displays a hero section with a portrait, title, description,
+ * the current role, and a link to the full resume
  */
 const [currentRole] = experience
 ---
 
-<section class="hero my-32 md:my-48">
+<section class="hero my-16 md:my-24">
   <div class="container">
-    <div class="grid grid-cols-1 items-center gap-24 lg:grid-cols-2">
-      <div class="flex flex-col items-center gap-10 md:items-start">
-        <div class="hero-intro">
-          <img
-            class="hero-portrait"
-            src="/images/alyssa-berger.jpg"
-            alt="Portrait of Alyssa Berger"
-            width="220"
-            height="220"
-          />
-          <h1 class="text-center text-6xl md:text-left lg:text-7xl">
-            <slot><span class="text-gradient">Hello!</span> I'm Alyssa Berger</slot>
-          </h1>
-        </div>
-        <p class="hero-blurb text-center text-2xl md:text-left">
+    <div class="flex flex-col items-center gap-8 md:items-start">
+      <div class="hero-intro">
+        <img
+          class="hero-portrait"
+          src="/images/alyssa-berger.jpg"
+          alt="Portrait of Alyssa Berger"
+          width="220"
+          height="220"
+        />
+        <h1 class="text-center text-6xl md:text-left lg:text-7xl">
+          <slot>Hello! I'm Alyssa Berger</slot>
+        </h1>
+      </div>
+      <div class="hero-blurb">
+        <p>
           I'm a UX Design student at Purdue University ('27) and a Section 508 Trusted Tester. My work is grounded in
           accessibility, and I'm especially curious about where it intersects with artificial intelligence.
         </p>
+        <p>Current role: {currentRole.title} at {currentRole.organization}.</p>
       </div>
-      <div class="resume-snapshot">
-        <p class="resume-snapshot-eyebrow">
-          <Icon aria-hidden="true" name="lucide:briefcase" size="1.25rem" />
-          Currently
-        </p>
-        <Heading level="h2" size="h5" class="mb-2">{currentRole.title}</Heading>
-        <p class="resume-snapshot-org">
-          {currentRole.organization}{currentRole.location && `, ${currentRole.location}`}
-        </p>
-        {currentRole.description && <p class="mt-4">{currentRole.description}</p>}
-        <Link href="/files/alyssa-berger-resume.pdf" isButton type="secondary" isExternal class="mt-6">
-          View full resume
-        </Link>
-      </div>
+      <Link href="/files/alyssa-berger-resume.pdf" isButton type="secondary" isExternal>View full resume</Link>
     </div>
-    <a href="#experience" class="scroll-cue">
-      <span class="sr-only">Scroll to see more</span>
-      <Icon aria-hidden="true" name="lucide:chevron-down" size="3rem" />
-    </a>
   </div>
 </section>
 
@@ -78,8 +61,13 @@ const [currentRole] = experience
   }
 
   .hero-blurb {
-    color: var(--foreground-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
     max-inline-size: 55ch;
+    color: var(--foreground-color);
+    font-size: var(--font-size-1);
+    text-align: center;
   }
 
   @media (min-width: 768px) {
@@ -87,81 +75,9 @@ const [currentRole] = experience
       flex-direction: row;
       text-align: start;
     }
-  }
 
-  .text-gradient {
-    background: linear-gradient(
-      315deg,
-      light-dark(var(--color-primary-300), var(--color-secondary-100)) 25%,
-      light-dark(var(--color-secondary-300), var(--color-primary-200))
-    );
-    background-clip: border-box;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .resume-snapshot {
-    display: flex;
-    flex-direction: column;
-    border: 2px solid var(--border-color-subtle);
-    border-radius: var(--radius-l);
-    background-color: light-dark(var(--color-neutral-200), var(--color-neutral-800));
-    padding: var(--space-xl);
-    inline-size: 100%;
-  }
-
-  .resume-snapshot-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2xs);
-    margin-block-end: var(--space-s);
-    color: var(--link-color);
-    font-weight: 600;
-    font-size: var(--font-size--1);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .resume-snapshot-org {
-    color: var(--foreground-color);
-    font-weight: 600;
-  }
-
-  .resume-snapshot :global(.button) {
-    align-self: flex-start;
-  }
-
-  .scroll-cue {
-    display: flex;
-    justify-content: center;
-    margin-block-start: var(--space-3xl);
-    color: var(--link-color);
-    transition: scale var(--animation-speed-fast) var(--cubic-bezier);
-
-    &:where(:hover, :focus-visible) {
-      scale: 1.15;
-    }
-
-    &:focus-visible {
-      outline: 3px solid var(--outline-color);
-      outline-offset: 3px;
-      border-radius: var(--radius-s);
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-cue :global(svg) {
-      animation: scroll-cue-bounce 1.7s ease-in-out infinite;
-    }
-  }
-
-  @keyframes scroll-cue-bounce {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: 0 14px;
+    .hero-blurb {
+      text-align: start;
     }
   }
 </style>

@@ -6,10 +6,6 @@ export interface PublicationEntry {
    * Short human-readable category shown next to the date, e.g. "Journal Article", "StoryMap"
    */
   type: string
-  /**
-   * Icon name from the lucide set (via astro-icon), e.g. "lucide:book-open"
-   */
-  icon: string
   authors: string[]
   summary: string
   url: string
@@ -21,7 +17,6 @@ export const publications: PublicationEntry[] = [
     venue: 'Communication Teacher',
     date: 'June 4, 2026',
     type: 'Journal Article',
-    icon: 'lucide:scissors',
     authors: ['Alyssa Berger', 'Seungyoon Lee'],
     summary:
       "A classroom activity that uses a screening of Hairspray to teach feminist standpoint theory and structuration theory, prompting students to confront their own biases through the film's historical themes and the real-world events behind them.",
@@ -32,7 +27,6 @@ export const publications: PublicationEntry[] = [
     venue: "Purdue John Martinson Honors College Scholarly Project",
     date: 'May 15, 2025',
     type: 'StoryMap',
-    icon: 'lucide:map',
     authors: ['Alyssa Berger', 'Marisa Crescent'],
     summary:
       "A study into the Old Naval Observatory's construction, drawing on Library of Congress and National Archives records to examine whether enslaved or indentured labor was used to build it.",
@@ -43,7 +37,6 @@ export const publications: PublicationEntry[] = [
     venue: "2024 U.S. Department of State's Spring Diplomacy Lab",
     date: 'April 15, 2024',
     type: 'StoryMap',
-    icon: 'lucide:landmark',
     authors: [
       'Alyssa Berger',
       'Johnny Dong',

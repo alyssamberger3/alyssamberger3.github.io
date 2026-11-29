@@ -1,6 +1,5 @@
 ---
 import { Avatar, Breadcrumbs, BreadcrumbsItem, Heading } from 'accessible-astro-components'
-import { Image } from 'astro:assets'
 import sanitizeHtml from 'sanitize-html'
 
 /**
@@ -14,9 +13,9 @@ interface Props {
    */
   class?: string
   /**
-   * The featured image of the page
+   * The featured image of the page (decorative), with its natural dimensions
    */
-  featuredImage?: string
+  featuredImage?: { src: string; width: number; height: number }
   /**
    * The title of the page
    */
@@ -54,6 +53,10 @@ interface Props {
    * Whether to join the last breadcrumb
    */
   joinLastBreadcrumb?: boolean
+  /**
+   * Whether to align the header with a centered, text-width column
+   */
+  narrow?: boolean
 }
 
 const {
@@ -66,6 +69,7 @@ const {
   author,
   customBreadcrumbLabels,
   joinLastBreadcrumb = false,
+  narrow = false,
 } = Astro.props
 
 // Helper function to format segment names
@@ -132,20 +136,7 @@ const sanitizedSubtitle: string = subtitle
     }
   </div>
   <div class:list={['py-16', bgType && `bg-${bgType}`]}>
-    <div class="space-content container">
-      {
-        featuredImage && (
-          <div class="featured-image-container mb-8">
-            <Image
-              src={featuredImage}
-              alt=""
-              width={1200}
-              height={250}
-              class="h-[250px] w-full rounded-lg object-cover"
-            />
-          </div>
-        )
-      }
+    <div class:list={['space-content container', narrow && 'narrow']}>
       <Heading level="h1">{title}</Heading>
       {sanitizedSubtitle && <p class="page-subtitle" set:html={sanitizedSubtitle} />}
       {
@@ -153,6 +144,17 @@ const sanitizedSubtitle: string = subtitle
           <div class="mt-6 flex items-center">
             <Avatar title={author.name} img={author.image} subtitle={author.bio} />
           </div>
+        )
+      }
+      {
+        featuredImage && (
+          <img
+            src={featuredImage.src}
+            alt=""
+            width={featuredImage.width}
+            height={featuredImage.height}
+            class="featured-image"
+          />
         )
       }
     </div>
@@ -187,18 +189,15 @@ const sanitizedSubtitle: string = subtitle
       border-inline: 0;
     }
 
-    .featured-image-container {
-      max-height: 500px;
-      overflow: hidden;
+    .featured-image {
+      margin-block-start: var(--space-l);
+      inline-size: 100%;
+      block-size: auto;
     }
 
     .page-subtitle {
-      display: inline-block;
-      border-radius: 999px;
-      border: 2px solid light-dark(var(--color-secondary-400), var(--color-secondary-300));
-      padding: var(--space-4xs) var(--space-s);
-      font-size: var(--font-size-1);
       font-weight: 600;
+      font-size: var(--font-size-1);
     }
   }
 </style>

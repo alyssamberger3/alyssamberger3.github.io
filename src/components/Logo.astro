@@ -6,15 +6,15 @@ import themeConfig from '@theme-config'
 /**
  * Logo Component
  *
- * @description The site wordmark: Alyssa's name set in the site's own type, with a small
- * accent that cycles through accessibility-related symbols (eye, ear, hand, the universal
- * access icon) as a nod to the range of accessibility work she does
+ * @description The site wordmark: Alyssa's name set in the site's own type, followed by a
+ * static row of accessibility-related symbols (eye, ear, hand, the universal access icon)
+ * as a nod to the range of accessibility work behind the portfolio
  */
 ---
 
 <Link href="/" class="logo-mark">
   <span class="logo-name">{themeConfig.name}</span>
-  <span class="logo-a11y-cycle" aria-hidden="true">
+  <span class="logo-icons" aria-hidden="true">
     <Icon class="a11y-icon" name="lucide:eye" />
     <Icon class="a11y-icon" name="lucide:ear" />
     <Icon class="a11y-icon" name="lucide:hand" />
@@ -24,34 +24,19 @@ import themeConfig from '@theme-config'
 
 <style lang="scss">
   .logo-mark {
-    --border-width: 2px;
-
-    position: relative;
     display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    border: none;
-    border-radius: var(--radius-m);
-    background: linear-gradient(115deg, #a767e5, #12bcfe, #44ce7b, #fad648, #a767e5);
-    background-position: 0 0;
-    background-size: 200% 100%;
-    padding: var(--space-2xs);
-    font-family: var(--font-heading);
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3xs);
+    padding-block: var(--space-2xs);
     font-weight: 600;
     font-size: 1.2rem;
+    font-family: var(--font-heading);
 
-    &::before {
-      position: absolute;
-      z-index: 1;
-      inset: var(--border-width);
-      border-radius: calc(var(--radius-m) - var(--border-width));
-      background-color: var(--background-color);
-      content: '';
-    }
-
-    & > * {
-      position: relative;
-      z-index: 2;
+    @media (min-width: 480px) {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-2xs);
     }
 
     @media (min-width: 768px) {
@@ -59,71 +44,14 @@ import themeConfig from '@theme-config'
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .logo-mark:where(:hover, :focus-visible) {
-      animation: logo-rainbow 1s linear infinite;
-    }
-  }
-
-  @keyframes logo-rainbow {
-    to {
-      background-position: 200% 0;
-    }
-  }
-
-  .logo-a11y-cycle {
-    position: relative;
-    display: inline-block;
-    inline-size: 1em;
-    block-size: 1em;
+  .logo-icons {
+    display: inline-flex;
+    gap: 0.25rem;
     color: var(--link-color);
   }
 
-  .logo-a11y-cycle :global(.a11y-icon) {
-    position: absolute;
-    inset: 0;
-    inline-size: 100%;
-    block-size: 100%;
-    opacity: 0;
-  }
-
-  .logo-a11y-cycle :global(.a11y-icon:first-child) {
-    opacity: 1;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .logo-a11y-cycle :global(.a11y-icon) {
-      animation: logo-a11y-cycle 12s ease-in-out infinite;
-    }
-
-    .logo-a11y-cycle :global(.a11y-icon:nth-child(1)) {
-      animation-delay: 0s;
-    }
-
-    .logo-a11y-cycle :global(.a11y-icon:nth-child(2)) {
-      animation-delay: 3s;
-    }
-
-    .logo-a11y-cycle :global(.a11y-icon:nth-child(3)) {
-      animation-delay: 6s;
-    }
-
-    .logo-a11y-cycle :global(.a11y-icon:nth-child(4)) {
-      animation-delay: 9s;
-    }
-  }
-
-  @keyframes logo-a11y-cycle {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    2%,
-    20% {
-      opacity: 1;
-    }
-    25% {
-      opacity: 0;
-    }
+  .logo-icons :global(.a11y-icon) {
+    inline-size: 1em;
+    block-size: 1em;
   }
 </style>
