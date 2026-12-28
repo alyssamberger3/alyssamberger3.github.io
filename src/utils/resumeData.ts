@@ -51,7 +51,7 @@ export const experience: ExperienceEntry[] = [
     location: 'Columbus, OH',
     period: 'May 2025 – Present',
     description:
-      'Assessed accessibility compliance of OCLC products against WCAG 2.2, with a focus on landmark EU (2025) and US (2027) digital accessibility regulations. Generated VPAT reports, managed Jira tickets, and re-evaluated products post-remediation, and led UX design and research on a capstone project introducing AI applications.',
+      "Independently authored OCLC's first company-wide accessibility documentation for its design system, covering 15+ components. Served as the product accessibility subject-matter expert for engineering teams, audited products for WCAG 2.2 and EU (2025) and US (2027) regulations, and produced VPAT reports. Planned and conducted usability research for a new CONTENTdm patron interface, and led UX design and research for a cross-functional capstone project introducing AI applications.",
     logo: oclcLogo,
   },
   {
@@ -60,14 +60,14 @@ export const experience: ExperienceEntry[] = [
     location: 'West Lafayette, IN',
     period: 'May 2026 – Present',
     description:
-      'Remediated protocol manuals, onboarding materials, and staff documentation to meet WCAG 2.2 and Section 508 standards. Audited the Purdue University Residences website and served as an accessibility subject-matter expert for housing staff.',
+      'Remediated protocol manuals, onboarding materials, and staff documentation to meet WCAG 2.2 and Section 508 standards. Audited the Purdue University Residences website and served as the expert advisor to housing staff on document and communication accessibility.',
     logo: purdueLogo,
   },
   {
     title: 'Innovative Learning Support Team Lead',
     organization: 'Purdue University – Center for Instructional Excellence',
     location: 'West Lafayette, IN',
-    period: 'Oct 2025 – Present',
+    period: 'Oct 2025 – Dec 2026',
     description:
       "Supported the Student Accessibility Support Team in meeting the Department of Justice's updated ADA Title II digital accessibility requirements campus-wide. Audited student-facing instructional materials for WCAG 2.2 and Section 508 compliance and guided faculty on accessible course design.",
     logo: purdueLogo,
@@ -78,7 +78,7 @@ export const experience: ExperienceEntry[] = [
     location: 'West Lafayette, IN',
     period: 'Aug 2025 – Present',
     description:
-      'Built community among 40+ residents through daily engagement and 32 annual programs, managing budgets and supporting resident wellbeing.',
+      'Built community among 40+ residents through 32 annual programs, managing budgets, enforcing residential policies, and supporting resident wellbeing.',
     logo: purdueLogo,
   },
 ]
