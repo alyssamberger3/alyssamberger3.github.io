@@ -49,7 +49,7 @@ export const publications: PublicationEntry[] = [
       'Alexander Repikov',
     ],
     summary:
-      "An ArcGIS StoryMap documenting the history and architecture of the U.S. Chancery in Rome, part of the Historic Centre of Rome UNESCO World Heritage Site.",
+      "An ArcGIS StoryMap documenting the history and architecture of the US Chancery in Rome, part of the Historic Centre of Rome UNESCO World Heritage Site.",
     url: 'https://storymaps.arcgis.com/stories/4c0ce6e6740144ffaea964f32994a48c',
   },
 ]

@@ -10,7 +10,7 @@ export default defineThemeConfig({
   seo: {
     title: 'Alyssa Berger | UX Accessibility Designer',
     description:
-      'Alyssa Berger\'s Portfolio',
+      'Portfolio of Alyssa Berger, a UX accessibility designer and researcher and Section 508 Trusted Tester.',
     author: 'Alyssa Berger',
     image: previewImage, // Can also be a string e.g. '/social-preview-image.png',
   },
